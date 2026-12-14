@@ -725,9 +725,16 @@
             <button class="preset-btn" data-preset="30-dias">Últimos 30 dias</button>
             <button class="preset-btn active" data-preset="ano-atual">Este ano</button>
           </div>
-          <div class="filtro-custom">
+          <div class="filtro-custom" style="flex-wrap:wrap;">
+            <strong style="font-size:12px;">Período A</strong>
             <label>De <input type="date" id="cmpDe"></label>
             <label>Até <input type="date" id="cmpAte"></label>
+          </div>
+          <div class="filtro-custom" style="flex-wrap:wrap;">
+            <strong style="font-size:12px;">Comparar com (B)</strong>
+            <label>De <input type="date" id="cmpDeB"></label>
+            <label>Até <input type="date" id="cmpAteB"></label>
+            <button id="cmpMesmoAno" class="preset-btn" type="button">Mesmo período do ano passado</button>
             <button id="cmpAplicar" class="btn-aplicar">Comparar</button>
           </div>
         </div>
@@ -173856,76 +173863,76 @@
       }
     },
     "atacado": {
-      "real": 115827.58999999998,
+      "real": 115827.59,
       "meta": 200000,
       "serie": [
-        212109.39999999997,
+        212109.4,
         183018.87,
-        251327.91000000006,
-        118046.09999999998,
-        196457.8,
-        115827.58999999998
+        251327.91000000003,
+        118046.1,
+        196457.79999999996,
+        115827.59
       ],
       "diario": {
-        "2026-01-30": 53966.94,
-        "2026-04-07": 646.1,
-        "2026-07-16": 982.8499999999999,
-        "2026-01-23": 41882.729999999996,
-        "2026-06-09": 2457.0,
-        "2026-07-17": 23651.13,
-        "2026-03-18": 23441.629999999997,
-        "2026-05-06": 5106.71,
-        "2026-03-17": 14108.77,
-        "2026-08-26": 12481.439999999999,
-        "2026-06-12": 6076.3,
-        "2026-08-28": 1365.23,
-        "2026-07-24": 47119.11000000001,
-        "2026-08-31": 63387.62,
-        "2026-06-19": 56630.29,
-        "2026-03-16": 47623.14000000001,
-        "2026-04-13": 1228.5,
-        "2026-03-26": 6026.82,
-        "2026-08-19": 9722.75,
-        "2026-03-12": 220.0,
-        "2026-02-09": 79765.77999999998,
-        "2026-05-15": 43378.72,
-        "2026-03-10": 28520.88,
-        "2026-08-07": 35329.380000000005,
-        "2026-09-01": 15474.78,
-        "2026-07-02": 179.93999999999997,
-        "2026-09-17": 8004.570000000001,
         "2026-06-30": 42599.76999999999,
-        "2026-05-31": 48512.549999999996,
-        "2026-02-03": 5144.16,
-        "2026-06-08": 8064.23,
-        "2026-07-31": 63377.740000000005,
+        "2026-07-16": 982.8499999999999,
+        "2026-04-13": 1228.5,
         "2026-08-23": 55995.83000000001,
-        "2026-02-25": 2287.0,
+        "2026-04-30": 24278.989999999994,
+        "2026-05-06": 5106.71,
         "2026-09-23": 63801.420000000006,
-        "2026-09-16": 42294.56,
+        "2026-03-26": 6026.82,
+        "2026-05-15": 43378.72,
+        "2026-01-30": 53966.94,
+        "2026-05-25": 59604.45999999999,
+        "2026-06-12": 6076.3,
+        "2026-09-01": 15474.78,
         "2026-01-28": 2706.98,
         "2026-01-13": 106422.56999999998,
-        "2026-02-20": 1301.2,
-        "2026-04-29": 2193.58,
-        "2026-05-11": 16203.31,
-        "2026-02-26": 235.9,
-        "2026-04-30": 24278.989999999994,
-        "2026-08-25": 2214.1,
-        "2026-04-20": 19079.94,
-        "2026-02-18": 39528.92,
-        "2026-03-24": 63519.67000000001,
-        "2026-09-09": 40692.69,
-        "2026-09-30": 21534.859999999997,
-        "2026-01-14": 4422.25,
-        "2026-03-31": 58417.84000000002,
-        "2026-04-27": 29302.88,
-        "2026-09-14": 88.88,
-        "2026-03-19": 4503.66,
-        "2026-07-13": 41870.84000000002,
-        "2026-01-15": 1307.9,
-        "2026-02-27": 50026.78,
-        "2026-05-25": 59604.45999999999,
         "2026-04-10": 40226.99,
+        "2026-09-09": 40692.69,
+        "2026-01-15": 1307.9,
+        "2026-09-16": 42294.56,
+        "2026-01-14": 4422.25,
+        "2026-04-07": 646.1,
+        "2026-06-08": 8064.23,
+        "2026-06-19": 56630.29,
+        "2026-06-09": 2457.0,
+        "2026-08-26": 12481.439999999999,
+        "2026-03-18": 23441.629999999997,
+        "2026-08-07": 35329.380000000005,
+        "2026-03-10": 28520.88,
+        "2026-03-12": 220.0,
+        "2026-05-31": 48512.549999999996,
+        "2026-02-25": 2287.0,
+        "2026-08-28": 1365.23,
+        "2026-07-02": 179.93999999999997,
+        "2026-03-24": 63519.67000000001,
+        "2026-02-26": 235.9,
+        "2026-02-20": 1301.2,
+        "2026-09-30": 21534.859999999997,
+        "2026-08-31": 63387.62,
+        "2026-02-27": 50026.78,
+        "2026-05-11": 16203.31,
+        "2026-07-13": 41870.84000000002,
+        "2026-09-17": 8004.570000000001,
+        "2026-08-25": 2214.1,
+        "2026-07-17": 23651.13,
+        "2026-09-14": 88.88,
+        "2026-03-16": 47623.14000000001,
+        "2026-01-23": 41882.729999999996,
+        "2026-03-31": 58417.84000000002,
+        "2026-07-31": 63377.740000000005,
+        "2026-04-29": 2193.58,
+        "2026-08-19": 9722.75,
+        "2026-02-03": 5144.16,
+        "2026-02-18": 39528.92,
+        "2026-04-20": 19079.94,
+        "2026-07-24": 47119.11000000001,
+        "2026-03-17": 14108.77,
+        "2026-03-19": 4503.66,
+        "2026-04-27": 29302.88,
+        "2026-02-09": 79765.77999999998,
         "2026-09-28": 7149.400000000001,
         "2026-10-06": 1776.36,
         "2026-10-07": 31188.120000000006,
@@ -174215,12 +174222,12 @@
         "2026-12-14": 65.0
       },
       "serie_estendida": [
-        212109.39999999997,
+        212109.4,
         183018.87,
-        251327.91000000006,
-        118046.09999999998,
-        196457.8,
-        115827.58999999998,
+        251327.91000000003,
+        118046.1,
+        196457.79999999996,
+        115827.59,
         343144.9600000001,
         311274.05,
         256017.84,
@@ -174237,7 +174244,7 @@
         183180.48000000004,
         150595.2,
         177361.56000000006,
-        180496.35000000003,
+        180496.35,
         216607.97,
         107267.04000000001,
         163605.58,
@@ -174276,47 +174283,47 @@
       "meta_estendida": 200000,
       "mes_estendido_label": "Dez/2026",
       "historico_mensal": {
-        "2023-12": 225358.08999999752,
         "2023-09": 310247.2200000006,
-        "2023-11": 253774.26999999624,
         "2023-04": 1095.31,
-        "2023-06": 125434.13,
-        "2023-08": 342500.13000000047,
         "2023-07": 413954.1100000103,
+        "2023-12": 225358.08999999752,
+        "2023-11": 253774.26999999624,
+        "2023-08": 342500.13000000047,
+        "2023-06": 125434.13,
         "2023-10": 350886.8100000043,
-        "2024-01": 182574.9299999966,
         "2024-07": 319286.5200000005,
-        "2024-02": 209659.37999999433,
-        "2024-04": 414274.8000000112,
-        "2024-03": 278247.87999999675,
-        "2024-10": 377340.20999999734,
-        "2024-11": 240660.60999999766,
         "2024-09": 256953.08999999842,
-        "2024-06": 176753.3099999995,
-        "2024-08": 280872.29999999946,
-        "2024-05": 229537.47999999582,
         "2024-12": 183104.2499999981,
-        "2025-03": 290896.85999999644,
-        "2025-12": 116610.13999999993,
-        "2025-11": 164137.40999999904,
-        "2025-01": 150595.19999999975,
-        "2025-05": 285676.71999999654,
-        "2025-04": 227402.4899999975,
-        "2025-06": 135335.81999999916,
+        "2024-04": 414274.8000000112,
+        "2024-05": 229537.47999999582,
+        "2024-08": 280872.29999999946,
+        "2024-11": 240660.60999999766,
+        "2024-03": 278247.87999999675,
+        "2024-06": 176753.3099999995,
+        "2024-01": 182574.9299999966,
+        "2024-02": 209659.37999999433,
+        "2024-10": 377340.20999999734,
         "2025-08": 220121.9299999977,
-        "2025-02": 250665.2299999961,
-        "2025-09": 326554.82000000053,
+        "2025-06": 135335.81999999916,
+        "2025-12": 116610.13999999993,
+        "2025-01": 150595.19999999975,
+        "2025-04": 227402.4899999975,
+        "2025-11": 164137.40999999904,
         "2025-07": 441732.4499999972,
+        "2025-03": 290896.85999999644,
+        "2025-05": 285676.71999999654,
+        "2025-02": 250665.2299999961,
         "2025-10": 314855.3699999995,
-        "2026-01": 212109.39999999836,
-        "2026-08": 180496.34999999922,
+        "2025-09": 326554.82000000053,
         "2026-03": 246382.40999999907,
-        "2026-09": 223379.83999999816,
-        "2026-02": 187964.36999999976,
-        "2026-06": 115827.58999999968,
         "2026-07": 180449.81000000014,
+        "2026-09": 223379.83999999816,
+        "2026-06": 115827.58999999968,
+        "2026-08": 180496.34999999922,
+        "2026-04": 118046.10000000008,
         "2026-05": 196457.7999999995,
-        "2026-04": 118046.10000000008
+        "2026-02": 187964.36999999976,
+        "2026-01": 212109.39999999836
       },
       "metas_mensais": {
         "2026-01": 277493,
@@ -174346,17 +174353,17 @@
       ],
       "diario": {
         "2026-03-11": 1289.55,
-        "2026-06-12": 414253.0,
-        "2026-07-24": 9684.3,
-        "2026-04-01": 1289.55,
-        "2026-05-15": 119159.15000000001,
-        "2026-07-02": 28000.0,
-        "2026-09-17": 600.0,
         "2026-05-08": 5369.6,
-        "2026-08-25": 15900.0,
+        "2026-05-15": 119159.15000000001,
+        "2026-06-12": 414253.0,
+        "2026-07-02": 28000.0,
         "2026-09-30": 4620.0,
+        "2026-04-01": 1289.55,
         "2026-07-13": 33382.0,
+        "2026-09-17": 600.0,
+        "2026-08-25": 15900.0,
         "2026-08-06": 9750.0,
+        "2026-07-24": 9684.3,
         "2026-10-08": 23400.0,
         "2026-10-19": 15900.0,
         "2026-10-30": 31420.0,
@@ -174433,17 +174440,17 @@
       "historico_mensal": {
         "2023-08": 4083.2100000000005,
         "2023-10": 0.0,
-        "2024-01": 47418.0,
         "2024-04": 16896.200000000004,
-        "2024-03": 57249.400000000016,
         "2024-05": 14865.100000000002,
-        "2026-08": 25650.0,
+        "2024-03": 57249.400000000016,
+        "2024-01": 47418.0,
         "2026-03": 1289.55,
+        "2026-07": 71066.3,
         "2026-09": 36640.0,
         "2026-06": 414953.0,
-        "2026-07": 71066.3,
-        "2026-05": 124528.75000000001,
-        "2026-04": 1289.55
+        "2026-08": 25650.0,
+        "2026-04": 1289.55,
+        "2026-05": 124528.75000000001
       },
       "metas_mensais": {
         "2026-03": 1500,
@@ -176886,82 +176893,78 @@ document.getElementById('footerNote').textContent = `VÖRR — INTELIGÊNCIA DE 
     return [iso(new Date(y,0,1)), iso(h)];
   }
   function fmtBR(i){ const [y,m,d]=i.split('-'); return d+'/'+m+'/'+y; }
+  const cmpDeB = document.getElementById('cmpDeB'), cmpAteB = document.getElementById('cmpAteB');
+  let bAuto = true;
+  function ultimoDiaMes(y,m){ return new Date(y,m,0).getDate(); }
+  function mesesInteiros(de, ate){          // lista 'AAAA-MM' dos meses inteiros dentro do período
+    const [y1,m1,d1]=de.split('-').map(Number), [y2,m2,d2]=ate.split('-').map(Number);
+    let ini = new Date(y1, d1===1 ? m1-1 : m1, 1);
+    let fim = new Date(y2, d2===ultimoDiaMes(y2,m2) ? m2-1 : m2-2, 1);
+    const r=[]; for(let c=new Date(ini); c<=fim; c=new Date(c.getFullYear(), c.getMonth()+1, 1)) r.push(c.getFullYear()+'-'+String(c.getMonth()+1).padStart(2,'0'));
+    return r;
+  }
+  function valorMes(c, ym){                  // Atacado/Aylo: 2026 = série diária; antes = histórico mensal
+    const sr = c.serie()||{}, hist = c.hist()||{};
+    if(ym >= '2026-01'){ let t=0; for(const k in sr){ if(k.startsWith(ym)) t += Number(sr[k])||0; } return t; }
+    if(ym in hist) return hist[ym];
+    if(c.nome==='Aylo' && ym in ((D.canais.atacado||{}).historico_mensal||{})) return 0;
+    return null;
+  }
+  const rotMes = ym => ym.slice(5)+'/'+ym.slice(0,4);
   function comparar(){
-    const de = cmpDe.value, ate = cmpAte.value;
-    if(!de || !ate || de>ate){ document.getElementById('cmpInfo').textContent='Escolha uma data inicial anterior ou igual à final.'; return; }
-    const deA = anoAntes(de), ateA = anoAntes(ate);
-    document.getElementById('cmpInfo').textContent =
-      `${fmtBR(de)} a ${fmtBR(ate)}  x  ${fmtBR(deA)} a ${fmtBR(ateA)} (mesmo período do ano passado)`;
-    const linhas = []; let totAtual=0, totAnt=0; const fora=[];
+    const de=cmpDe.value, ate=cmpAte.value, deB=cmpDeB.value, ateB=cmpAteB.value;
+    if(!de||!ate||!deB||!ateB||de>ate||deB>ateB){ document.getElementById('cmpInfo').textContent='Escolha datas válidas: a inicial não pode ser maior que a final, nos dois períodos.'; return; }
+    const rot=(a,b)=> fmtBR(a)+' a '+fmtBR(b);
+    document.getElementById('cmpInfo').textContent = `A: ${rot(de,ate)}  x  B: ${rot(deB,ateB)}`;
+    const linhas=[]; let totA=0, totB=0; const fora=[];
     CANAIS.forEach(c=>{
-      const sr = c.serie();
+      const sr=c.serie();
       if(!sr || !Object.keys(sr).length){ linhas.push({nome:c.nome, sem:'sem dados'}); fora.push(c.nome); return; }
       if(c.mensal){
-        /* Atacado/Aylo: o ano passado só existe por MÊS (a série diária de 2025 é incompleta),
-           então compara só meses inteiros dentro do período escolhido. */
-        const [y1,m1,d1] = de.split('-').map(Number), [y2,m2,d2] = ate.split('-').map(Number);
-        let ini = new Date(y1, m1-1, d1===1 ? 1 : 1), fimM = new Date(y2, m2-1, 1);
-        if(d1!==1) ini = new Date(y1, m1, 1);                                  // começa no 1º mês inteiro
-        const ultimoDia = new Date(y2, m2, 0).getDate();
-        if(d2!==ultimoDia) fimM = new Date(y2, m2-2, 1);                       // termina no último mês inteiro
-        if(ini > fimM){ linhas.push({nome:c.nome, sem:'escolha ao menos um mês inteiro'}); fora.push(c.nome); return; }
-        const dT = iso(ini), aT = iso(new Date(fimM.getFullYear(), fimM.getMonth()+1, 0));
-        const hist = c.hist() || {}, histAta = (D.canais.atacado||{}).historico_mensal || {};
-        let ant = 0, faltou = false;
-        for(let cur = new Date(ini); cur <= fimM; cur = new Date(cur.getFullYear(), cur.getMonth()+1, 1)){
-          const k = (cur.getFullYear()-1)+'-'+String(cur.getMonth()+1).padStart(2,'0');
-          if(k in hist) ant += hist[k]; else if(c.nome==='Aylo' && (k in histAta)) ant += 0; else faltou = true;
-        }
-        if(faltou){ linhas.push({nome:c.nome, atual: soma(sr, dT, aT), sem:'histórico mensal incompleto no ano passado'}); fora.push(c.nome); return; }
-        const atual = soma(sr, dT, aT);
-        const exato = (dT===de && aT===ate);
-        const nomeL = exato ? c.nome : `${c.nome} (meses inteiros ${fmtBR(dT).slice(3)} a ${fmtBR(aT).slice(3)})`;
-        linhas.push({nome:nomeL, atual, ant});
-        if(exato){ totAtual += atual; totAnt += ant; } else { fora.push(c.nome+' (só meses inteiros)'); }
+        const mA=mesesInteiros(de,ate), mB=mesesInteiros(deB,ateB);
+        if(!mA.length||!mB.length){ linhas.push({nome:c.nome, sem:'escolha ao menos um mês inteiro em cada período'}); fora.push(c.nome); return; }
+        const vA=mA.map(m=>valorMes(c,m)), vB=mB.map(m=>valorMes(c,m));
+        if(vA.includes(null)||vB.includes(null)){ linhas.push({nome:c.nome, sem:'histórico mensal incompleto'}); fora.push(c.nome); return; }
+        const A=vA.reduce((x,y)=>x+y,0), B=vB.reduce((x,y)=>x+y,0);
+        const exato = mesesInteiros(de,ate).length && iso(new Date(+mA[0].slice(0,4), +mA[0].slice(5)-1, 1))===de &&
+          iso(new Date(+mA[mA.length-1].slice(0,4), +mA[mA.length-1].slice(5), 0))===ate &&
+          iso(new Date(+mB[0].slice(0,4), +mB[0].slice(5)-1, 1))===deB &&
+          iso(new Date(+mB[mB.length-1].slice(0,4), +mB[mB.length-1].slice(5), 0))===ateB && mA.length===mB.length;
+        const rm = l=> l.length>1 ? rotMes(l[0])+' a '+rotMes(l[l.length-1]) : rotMes(l[0]);
+        linhas.push({nome:`${c.nome} (meses inteiros: A ${rm(mA)} | B ${rm(mB)})`, atual:A, ant:B});
+        if(exato){ totA+=A; totB+=B; } else fora.push(c.nome+' (só meses inteiros)');
         return;
       }
-      const primeiro = Object.keys(sr).sort()[0];
-      const atual = soma(sr, de, ate);
-      if(primeiro > deA){ linhas.push({nome:c.nome, atual, sem:'sem histórico em '+deA.slice(0,4)}); fora.push(c.nome); return; }
-      const ant = soma(sr, deA, ateA);
-      linhas.push({nome:c.nome, atual, ant}); totAtual += atual; totAnt += ant;
+      const primeiro=Object.keys(sr).sort()[0];
+      if(primeiro>deB || primeiro>de){ linhas.push({nome:c.nome, atual:soma(sr,de,ate), sem:'sem histórico no período '+(primeiro>deB?'B':'A')+' (dados desde '+fmtBR(primeiro)+')'}); fora.push(c.nome); return; }
+      const A=soma(sr,de,ate), B=soma(sr,deB,ateB);
+      linhas.push({nome:c.nome, atual:A, ant:B}); totA+=A; totB+=B;
     });
-    const varTxt = (a,b)=>{
-      const dif = a-b;
-      const cls = dif>0?'up':(dif<0?'down':'');
-      const p = b>0 ? (dif/b*100) : null;
-      return `<td class="${cls}">${dif>=0?'+':'−'}${brl(Math.abs(dif))}</td><td class="${cls}">${p===null?'—':(dif>=0?'+':'−')+pct(Math.abs(p),1)}</td>`;
-    };
-    const rows = linhas.map(l=> l.sem
+    const varTxt=(a,b)=>{ const dif=a-b, cls=dif>0?'up':(dif<0?'down':''); const p=b>0?(dif/b*100):null;
+      return `<td class="${cls}">${dif>=0?'+':'−'}${brl(Math.abs(dif))}</td><td class="${cls}">${p===null?'—':(dif>=0?'+':'−')+pct(Math.abs(p),1)}</td>`; };
+    const rows=linhas.map(l=> l.sem
       ? `<tr><td>${l.nome}</td><td>${l.atual!=null?brl(l.atual):'—'}</td><td colspan="3" class="sem">${l.sem}</td></tr>`
       : `<tr><td>${l.nome}</td><td>${brl(l.atual)}</td><td>${brl(l.ant)}</td>${varTxt(l.atual,l.ant)}</tr>`).join('');
-    document.getElementById('cmpTabela').innerHTML = `<table class="cmp-tabela">
-      <thead><tr><th>Canal</th><th>${de.slice(0,4)===ate.slice(0,4)?de.slice(0,4):'Período'}</th><th>${deA.slice(0,4)===ateA.slice(0,4)?deA.slice(0,4):'Ano passado'}</th><th>Variação R$</th><th>Variação %</th></tr></thead>
-      <tbody>${rows}<tr class="cmp-total"><td>Total (canais com dado nos 2 anos)</td><td>${brl(totAtual)}</td><td>${brl(totAnt)}</td>${varTxt(totAtual,totAnt)}</tr></tbody></table>`;
-    document.getElementById('cmpNota').innerHTML = (fora.length
-      ? `Ficam de fora do total: ${fora.join(', ')}. Motivo: sem venda diária no ano passado, ou (Atacado e Aylo) o ano passado só existe por mês, então só meses inteiros são comparáveis. `
-      : '') + 'Valores diários do dashboard: Varejo pelo iGlu desde 05/10/2026 e Omie antes; E-commerce pelo Shopify; Atacado e Aylo pelo Omie. Aylo é por pedido faturado, então oscila bastante.';
-    const ok = linhas.filter(l=>!l.sem);
+    document.getElementById('cmpTabela').innerHTML=`<table class="cmp-tabela"><thead><tr><th>Canal</th><th>A<br><small>${rot(de,ate)}</small></th><th>B<br><small>${rot(deB,ateB)}</small></th><th>A − B (R$)</th><th>A − B (%)</th></tr></thead>
+      <tbody>${rows}<tr class="cmp-total"><td>Total (canais comparáveis)</td><td>${brl(totA)}</td><td>${brl(totB)}</td>${varTxt(totA,totB)}</tr></tbody></table>`;
+    document.getElementById('cmpNota').innerHTML=(fora.length?`Ficam de fora do total: ${fora.join(', ')}. Motivo: sem venda diária no período, ou (Atacado e Aylo) só se comparam meses inteiros com a mesma quantidade de meses. `:'')+'Varejo pelo iGlu desde 05/10/2026 e Omie antes (Pátio de ago/25 a fev/26 pelo sistema anterior, Agily); E-commerce pelo Shopify; Atacado e Aylo pelo Omie. Aylo é por pedido faturado, então oscila bastante.';
+    const ok=linhas.filter(l=>!l.sem);
     if(cmpChart) cmpChart.destroy();
-    cmpChart = new Chart(document.getElementById('cmpChart'), {
-      type:'bar',
-      data:{ labels: ok.map(l=>l.nome), datasets:[
-        {label:'Ano passado', data: ok.map(l=>l.ant), backgroundColor:'#C9C3B6'},
-        {label:'Este período', data: ok.map(l=>l.atual), backgroundColor:'#B48C62'} ]},
-      options:{ responsive:true, maintainAspectRatio:false,
-        plugins:{ tooltip:{ callbacks:{ label: c=> c.dataset.label+': '+brl(c.parsed.y) } } },
-        scales:{ y:{ ticks:{ callback: v=> brlCompacto(v) } } } }
-    });
+    cmpChart=new Chart(document.getElementById('cmpChart'),{type:'bar',
+      data:{labels:ok.map(l=>l.nome.split(' (')[0]),datasets:[{label:'B',data:ok.map(l=>l.ant),backgroundColor:'#C9C3B6'},{label:'A',data:ok.map(l=>l.atual),backgroundColor:'#B48C62'}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{tooltip:{callbacks:{label:c=>c.dataset.label+': '+brl(c.parsed.y)}}},scales:{y:{ticks:{callback:v=>brlCompacto(v)}}}}});
   }
+  function preencheB(){ cmpDeB.value=anoAntes(cmpDe.value); cmpAteB.value=anoAntes(cmpAte.value); bAuto=true; }
   function aplicarPreset(p){
     cmpPresets.querySelectorAll('.preset-btn').forEach(b=> b.classList.toggle('active', b.dataset.preset===p));
-    const [a,b] = presetRange(p); cmpDe.value=a; cmpAte.value=b; comparar();
+    const [a,b]=presetRange(p); cmpDe.value=a; cmpAte.value=b; preencheB(); comparar();
   }
   cmpPresets.querySelectorAll('.preset-btn').forEach(b=> b.addEventListener('click', ()=> aplicarPreset(b.dataset.preset)));
-  document.getElementById('cmpAplicar').addEventListener('click', ()=>{
-    cmpPresets.querySelectorAll('.preset-btn').forEach(b=> b.classList.remove('active')); comparar();
-  });
-  { const [a,b] = presetRange('ano-atual'); cmpDe.value=a; cmpAte.value=b; }
+  [cmpDe,cmpAte].forEach(el=> el.addEventListener('change', ()=>{ cmpPresets.querySelectorAll('.preset-btn').forEach(b=>b.classList.remove('active')); if(bAuto && cmpDe.value && cmpAte.value) preencheB(); }));
+  [cmpDeB,cmpAteB].forEach(el=> el.addEventListener('change', ()=>{ bAuto=false; }));
+  document.getElementById('cmpMesmoAno').addEventListener('click', ()=>{ if(cmpDe.value&&cmpAte.value){ preencheB(); comparar(); } });
+  document.getElementById('cmpAplicar').addEventListener('click', comparar);
+  { const [a,b] = presetRange('ano-atual'); cmpDe.value=a; cmpAte.value=b; preencheB(); }
   viewInitFns.comparar = function(){ comparar(); };
 })();
 
