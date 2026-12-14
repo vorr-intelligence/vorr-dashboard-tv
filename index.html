@@ -305,7 +305,16 @@
     font-family:'Inter'; white-space:nowrap; text-decoration:none;
   }
   .atalhos-canais .atalho-btn:hover{ border-color:var(--gold); color:var(--gold); }
-  .atalhos-canais .atalho-btn.total{ background:var(--ink); border-color:var(--ink); color:#fff; font-weight:600; }
+  .atalhos-canais .atalho-btn.ativo{ background:var(--ink); border-color:var(--ink); color:#fff; font-weight:600; }
+  .cmp-tabela{ width:100%; border-collapse:collapse; font-size:13px; }
+  .cmp-tabela th{ text-align:right; font-weight:600; color:var(--muted); font-size:11px; letter-spacing:.04em; text-transform:uppercase; padding:8px 10px; border-bottom:1px solid var(--border); }
+  .cmp-tabela th:first-child, .cmp-tabela td:first-child{ text-align:left; }
+  .cmp-tabela td{ padding:10px; border-bottom:1px solid var(--border); text-align:right; font-family:'IBM Plex Mono', monospace; }
+  .cmp-tabela td:first-child{ font-family:'Inter'; font-weight:600; }
+  .cmp-tabela tr.cmp-total td{ font-weight:700; border-top:2px solid var(--ink); }
+  .cmp-tabela .up{ color:var(--green); } .cmp-tabela .down{ color:var(--red); } .cmp-tabela .sem{ color:var(--muted); font-family:'Inter'; font-size:12px; }
+  .cmp-nota{ font-size:12px; color:var(--muted); margin:10px 2px 0; line-height:1.5; }
+  @media (max-width:700px){ .cmp-tabela{ font-size:11.5px; } .cmp-tabela td, .cmp-tabela th{ padding:8px 5px; } }
   .filtro-custom{ display:flex; align-items:center; gap:10px; font-size:12px; color:var(--muted); min-width:0; max-width:100%; flex-wrap:wrap; }
   .filtro-custom label{ display:flex; align-items:center; gap:6px; }
   /* "Só um dia" — pedido de um diretor: em vez de escolher De/Até separados,
@@ -507,6 +516,10 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 12l3 3 6-6"/><path d="M3 12a9 9 0 1 1 18 0 9 9 0 0 1-18 0z"/></svg>
   </button>
 
+  <button class="navbtn" data-view="comparar"><span class="tip">Comparar anos</span><span class="lbl">Comparar</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>
+  </button>
+
   <div class="spacer"></div>
 </nav>
 
@@ -529,16 +542,6 @@
     <div class="view" id="view-geral">
       <div class="view-head">
         <div><div class="view-title">Visão Geral</div><div class="view-sub" id="geralSub">Todos os canais consolidados</div></div>
-      </div>
-      <div class="atalhos-canais" id="atalhosCanais">
-        <a class="atalho-btn total" href="#total-geral" data-destino="geral">Total geral</a>
-        <a class="atalho-btn" href="#ecommerce" data-destino="ecommerce">E-commerce</a>
-        <a class="atalho-btn" href="#belvedere" data-destino="varejo" data-loja="Belvedere">Belvedere</a>
-        <a class="atalho-btn" href="#patio" data-destino="varejo" data-loja="Pátio">Pátio</a>
-        <a class="atalho-btn" href="#bandeirantes" data-destino="varejo" data-loja="Bandeirantes">Bandeirantes</a>
-        <a class="atalho-btn" href="#casa-vorr" data-destino="varejo" data-loja="Casa Vörr">Casa Vörr</a>
-        <a class="atalho-btn" href="#atacado" data-destino="atacado">Atacado</a>
-        <a class="atalho-btn" href="#aylo" data-destino="aylo">Aylo</a>
       </div>
 
       <div class="panel filtro-data-panel" id="geralFiltroPanel">
@@ -709,6 +712,29 @@
         <div class="panel"><h3>Top Clientes</h3><div id="topClientesAylo"></div></div>
         <div class="panel"><h3>Evolução Mensal</h3><div class="chart-wrap"><canvas id="lineAylo"></canvas></div></div>
       </div>
+    </div>
+
+    <!-- VIEW: COMPARAR ANOS -->
+    <div class="view" id="view-comparar">
+      <div class="view-head"><div><div class="view-title">Comparar anos</div><div class="view-sub" id="cmpSub">Este ano x ano passado, por canal</div></div></div>
+      <div class="panel filtro-data-panel">
+        <div class="filtro-data-linha">
+          <div class="filtro-presets" id="cmpPresets">
+            <button class="preset-btn" data-preset="mes-atual">Este mês</button>
+            <button class="preset-btn" data-preset="mes-passado">Mês passado</button>
+            <button class="preset-btn" data-preset="30-dias">Últimos 30 dias</button>
+            <button class="preset-btn active" data-preset="ano-atual">Este ano</button>
+          </div>
+          <div class="filtro-custom">
+            <label>De <input type="date" id="cmpDe"></label>
+            <label>Até <input type="date" id="cmpAte"></label>
+            <button id="cmpAplicar" class="btn-aplicar">Comparar</button>
+          </div>
+        </div>
+      </div>
+      <div class="filtro-info" id="cmpInfo"></div>
+      <div class="panel" style="margin-bottom:22px;"><h3>Por canal</h3><div style="overflow-x:auto;" id="cmpTabela"></div><div class="cmp-nota" id="cmpNota"></div></div>
+      <div class="panel" style="margin-bottom:22px;"><h3>Comparativo visual</h3><div class="chart-wrap"><canvas id="cmpChart"></canvas></div></div>
     </div>
 
     <footer id="footerNote">VÖRR — INTELIGÊNCIA DE DADOS</footer>
@@ -158374,7 +158400,7 @@
           "2026-12-09": 5819.18,
           "2026-12-10": 12558.1,
           "2026-12-11": 18128.45,
-          "2026-12-14": 5433.34,
+          "2026-12-14": 5933.34,
           "2026-12-13": 5670.42,
           "2026-12-12": 21861.47
         },
@@ -159037,7 +159063,7 @@
         328689.33999999997,
         369906.77999999997,
         422172.04999999993,
-        247518.35
+        248018.35
       ],
       "meses_estendidos": [
         "Jan",
@@ -159085,7 +159111,7 @@
         "Nov",
         "Dez"
       ],
-      "real_estendido": 247518.35,
+      "real_estendido": 248018.35,
       "meta_estendida": 1650000,
       "mes_estendido_label": "Dez/2026",
       "produtos_diario_por_loja": {
@@ -164705,6 +164731,26 @@
             ]
           },
           "2026-12-14": {
+            "TENIS TRANSITION TRICO KNIT - PRETO E BRANCO 39": [
+              1.0,
+              384.4
+            ],
+            "CAMISETA ESSENCIAL ALGODAO PIMA ZERO - PRETO P": [
+              1.0,
+              185.06
+            ],
+            "CAMISETA ESSENCIAL ALGODAO PIMA ZERO - BRANCO P": [
+              1.0,
+              185.06
+            ],
+            "BERMUDA TRACOSA ALGODAO - PRETO P": [
+              1.0,
+              284.74
+            ],
+            "BERMUDA ORIGEM LINHO - PALHA M": [
+              1.0,
+              320.34
+            ],
             "BOLSA URBAN UNISSEX - CARAMELO U": [
               1.0,
               806.65
@@ -172937,7 +172983,7 @@
           "2026-12-09": 18,
           "2026-12-10": 16,
           "2026-12-11": 27,
-          "2026-12-14": 13,
+          "2026-12-14": 14,
           "2026-12-13": 14,
           "2026-12-12": 35
         },
@@ -173574,73 +173620,73 @@
       "real": 115827.59,
       "meta": 200000,
       "serie": [
-        212109.4,
-        183018.86999999997,
+        212109.39999999997,
+        183018.87,
         251327.91000000006,
         118046.09999999998,
-        196457.79999999996,
+        196457.8,
         115827.59
       ],
       "diario": {
-        "2026-05-11": 16203.31,
-        "2026-05-15": 43378.72,
-        "2026-03-17": 14108.77,
-        "2026-07-16": 982.8499999999999,
-        "2026-08-26": 12481.439999999999,
-        "2026-01-23": 41882.729999999996,
-        "2026-07-13": 41870.84000000002,
-        "2026-04-29": 2193.58,
-        "2026-03-24": 63519.67000000001,
-        "2026-02-25": 2287.0,
-        "2026-06-19": 56630.29,
-        "2026-09-30": 21534.859999999997,
-        "2026-04-30": 24278.989999999994,
-        "2026-05-06": 5106.71,
-        "2026-07-31": 63377.740000000005,
-        "2026-08-25": 2214.1,
-        "2026-09-09": 40692.69,
-        "2026-03-19": 4503.66,
-        "2026-02-03": 5144.16,
-        "2026-04-07": 646.1,
-        "2026-04-13": 1228.5,
-        "2026-02-18": 39528.92,
-        "2026-05-25": 59604.45999999999,
-        "2026-08-07": 35329.380000000005,
-        "2026-02-09": 79765.77999999998,
-        "2026-06-12": 6076.3,
-        "2026-03-18": 23441.629999999997,
-        "2026-03-31": 58417.84000000002,
-        "2026-04-20": 19079.94,
-        "2026-03-12": 220.0,
-        "2026-09-17": 8004.570000000001,
-        "2026-02-20": 1301.2,
-        "2026-08-19": 9722.75,
-        "2026-01-15": 1307.9,
-        "2026-01-28": 2706.98,
         "2026-01-14": 4422.25,
-        "2026-03-10": 28520.88,
-        "2026-07-24": 47119.11000000001,
-        "2026-08-31": 63387.62,
-        "2026-06-09": 2457.0,
-        "2026-09-23": 63801.420000000006,
-        "2026-04-10": 40226.99,
-        "2026-02-27": 50026.78,
+        "2026-03-24": 63519.67000000001,
         "2026-04-27": 29302.88,
-        "2026-01-13": 106422.56999999998,
-        "2026-08-28": 1365.23,
-        "2026-07-17": 23651.13,
+        "2026-03-12": 220.0,
+        "2026-02-27": 50026.78,
         "2026-06-08": 8064.23,
-        "2026-06-30": 42599.76999999999,
-        "2026-09-01": 15474.78,
-        "2026-03-26": 6026.82,
-        "2026-01-30": 53966.94,
-        "2026-05-31": 48512.549999999996,
+        "2026-07-13": 41870.84000000002,
+        "2026-08-07": 35329.380000000005,
         "2026-08-23": 55995.83000000001,
-        "2026-09-14": 88.88,
-        "2026-02-26": 235.9,
-        "2026-07-02": 179.93999999999997,
-        "2026-09-16": 42294.56,
+        "2026-06-30": 42599.76999999999,
+        "2026-03-19": 4503.66,
+        "2026-08-31": 63387.62,
+        "2026-09-17": 8004.570000000001,
+        "2026-06-12": 6076.3,
+        "2026-02-18": 39528.92,
+        "2026-05-31": 48512.549999999996,
+        "2026-02-09": 79765.77999999998,
+        "2026-04-13": 1228.5,
+        "2026-05-15": 43378.72,
+        "2026-08-28": 1365.23,
+        "2026-07-16": 982.8499999999999,
+        "2026-04-07": 646.1,
+        "2026-04-20": 19079.94,
+        "2026-01-15": 1307.9,
+        "2026-05-11": 16203.31,
         "2026-03-16": 47623.14000000001,
+        "2026-04-29": 2193.58,
+        "2026-09-23": 63801.420000000006,
+        "2026-01-13": 106422.56999999998,
+        "2026-05-06": 5106.71,
+        "2026-03-10": 28520.88,
+        "2026-08-19": 9722.75,
+        "2026-06-19": 56630.29,
+        "2026-05-25": 59604.45999999999,
+        "2026-04-30": 24278.989999999994,
+        "2026-09-30": 21534.859999999997,
+        "2026-02-25": 2287.0,
+        "2026-07-24": 47119.11000000001,
+        "2026-02-20": 1301.2,
+        "2026-03-18": 23441.629999999997,
+        "2026-01-30": 53966.94,
+        "2026-09-01": 15474.78,
+        "2026-08-25": 2214.1,
+        "2026-03-31": 58417.84000000002,
+        "2026-03-26": 6026.82,
+        "2026-03-17": 14108.77,
+        "2026-02-26": 235.9,
+        "2026-07-17": 23651.13,
+        "2026-01-23": 41882.729999999996,
+        "2026-09-16": 42294.56,
+        "2026-02-03": 5144.16,
+        "2026-01-28": 2706.98,
+        "2026-07-31": 63377.740000000005,
+        "2026-09-09": 40692.69,
+        "2026-06-09": 2457.0,
+        "2026-08-26": 12481.439999999999,
+        "2026-07-02": 179.93999999999997,
+        "2026-09-14": 88.88,
+        "2026-04-10": 40226.99,
         "2026-09-28": 7149.400000000001,
         "2026-10-06": 1776.36,
         "2026-10-07": 31188.120000000006,
@@ -173930,11 +173976,11 @@
         "2026-12-14": 65.0
       },
       "serie_estendida": [
-        212109.4,
-        183018.86999999997,
+        212109.39999999997,
+        183018.87,
         251327.91000000006,
         118046.09999999998,
-        196457.79999999996,
+        196457.8,
         115827.59,
         343144.9600000001,
         311274.05,
@@ -173952,7 +173998,7 @@
         183180.48000000004,
         150595.2,
         177361.56000000006,
-        180496.35,
+        180496.35000000003,
         216607.97,
         107267.04000000001,
         163605.58,
@@ -173991,46 +174037,46 @@
       "meta_estendida": 200000,
       "mes_estendido_label": "Dez/2026",
       "historico_mensal": {
+        "2023-11": 253774.26999999624,
+        "2023-06": 125434.13,
         "2023-04": 1095.31,
-        "2023-08": 342500.13000000047,
         "2023-10": 350886.8100000043,
         "2023-12": 225358.08999999752,
-        "2023-11": 253774.26999999624,
-        "2023-07": 413954.1100000103,
+        "2023-08": 342500.13000000047,
         "2023-09": 310247.2200000006,
-        "2023-06": 125434.13,
-        "2024-03": 278247.87999999675,
-        "2024-02": 209659.37999999433,
-        "2024-05": 229537.47999999582,
-        "2024-08": 280872.29999999946,
-        "2024-01": 182574.9299999966,
-        "2024-04": 414274.8000000112,
-        "2024-12": 183104.2499999981,
+        "2023-07": 413954.1100000103,
         "2024-11": 240660.60999999766,
-        "2024-07": 319286.5200000005,
+        "2024-01": 182574.9299999966,
         "2024-09": 256953.08999999842,
-        "2024-10": 377340.20999999734,
+        "2024-07": 319286.5200000005,
+        "2024-12": 183104.2499999981,
+        "2024-05": 229537.47999999582,
         "2024-06": 176753.3099999995,
-        "2025-12": 116610.13999999993,
-        "2025-04": 227402.4899999975,
-        "2025-01": 150595.19999999975,
-        "2025-09": 326554.82000000053,
+        "2024-08": 280872.29999999946,
+        "2024-02": 209659.37999999433,
+        "2024-04": 414274.8000000112,
+        "2024-10": 377340.20999999734,
+        "2024-03": 278247.87999999675,
+        "2025-06": 135335.81999999916,
         "2025-07": 441732.4499999972,
         "2025-11": 164137.40999999904,
-        "2025-06": 135335.81999999916,
+        "2025-04": 227402.4899999975,
         "2025-02": 250665.2299999961,
+        "2025-09": 326554.82000000053,
+        "2025-01": 150595.19999999975,
         "2025-08": 220121.9299999977,
         "2025-03": 290896.85999999644,
         "2025-10": 314855.3699999995,
         "2025-05": 285676.71999999654,
-        "2026-03": 246382.40999999907,
-        "2026-07": 180449.81000000014,
+        "2025-12": 116610.13999999993,
         "2026-09": 223379.83999999816,
-        "2026-02": 187964.36999999976,
-        "2026-01": 212109.39999999836,
+        "2026-03": 246382.40999999907,
         "2026-04": 118046.10000000008,
-        "2026-06": 115827.58999999968,
         "2026-05": 196457.7999999995,
+        "2026-01": 212109.39999999836,
+        "2026-07": 180449.81000000014,
+        "2026-06": 115827.58999999968,
+        "2026-02": 187964.36999999976,
         "2026-08": 180496.34999999922
       },
       "metas_mensais": {
@@ -174060,17 +174106,17 @@
         414253.0
       ],
       "diario": {
+        "2026-07-13": 33382.0,
+        "2026-05-08": 5369.6,
+        "2026-09-17": 600.0,
+        "2026-06-12": 414253.0,
+        "2026-04-01": 1289.55,
         "2026-05-15": 119159.15000000001,
         "2026-08-06": 9750.0,
-        "2026-07-13": 33382.0,
-        "2026-09-30": 4620.0,
-        "2026-08-25": 15900.0,
-        "2026-04-01": 1289.55,
-        "2026-06-12": 414253.0,
-        "2026-09-17": 600.0,
-        "2026-07-24": 9684.3,
-        "2026-05-08": 5369.6,
         "2026-03-11": 1289.55,
+        "2026-09-30": 4620.0,
+        "2026-07-24": 9684.3,
+        "2026-08-25": 15900.0,
         "2026-07-02": 28000.0,
         "2026-10-08": 23400.0,
         "2026-10-19": 15900.0,
@@ -174146,18 +174192,18 @@
       "real_estendido": 1599.0,
       "mes_estendido_label": "Dez/2026",
       "historico_mensal": {
-        "2023-08": 4083.2100000000005,
         "2023-10": 0.0,
-        "2024-03": 57249.400000000016,
-        "2024-05": 14865.100000000002,
+        "2023-08": 4083.2100000000005,
         "2024-01": 47418.0,
+        "2024-05": 14865.100000000002,
         "2024-04": 16896.200000000004,
-        "2026-03": 1289.55,
-        "2026-07": 71066.3,
+        "2024-03": 57249.400000000016,
         "2026-09": 36640.0,
+        "2026-03": 1289.55,
         "2026-04": 1289.55,
-        "2026-06": 414953.0,
         "2026-05": 124528.75000000001,
+        "2026-07": 71066.3,
+        "2026-06": 414953.0,
         "2026-08": 25650.0
       },
       "metas_mensais": {
@@ -174175,7 +174221,7 @@
     }
   },
   "consolidado": {
-    "real": 378683.58,
+    "real": 379183.58,
     "meta": 2265000
   },
   "consolidado_card": {
@@ -174184,7 +174230,7 @@
   },
   "visao_geral_estendida": {
     "mes_label": "Dez/2026",
-    "real": 378683.58,
+    "real": 379183.58,
     "meta": 2265000,
     "canais_somados": [
       "varejo",
@@ -176496,14 +176542,41 @@ if(D.canais.aylo){
 
 document.getElementById('footerNote').textContent = `VÖRR — INTELIGÊNCIA DE DADOS · DADOS: ${D.periodo_label}`;
 
-/* atalhos de canal/loja na Visão Geral — cada botão é um link (#belvedere, #aylo...)
-   que abre a seção certa; as lojas abrem o Varejo já filtrado naquela loja. */
+/* ---------- atalhos de canal/loja em TODAS as seções + Comparar anos ---------- */
 (function(){
-  const wrap = document.getElementById('atalhosCanais');
-  if(!wrap) return;
+  const ITENS = [
+    {t:'Total geral', h:'#total-geral', v:'geral'},
+    {t:'E-commerce', h:'#ecommerce', v:'ecommerce'},
+    {t:'Belvedere', h:'#belvedere', v:'varejo', loja:'Belvedere'},
+    {t:'Pátio', h:'#patio', v:'varejo', loja:'Pátio'},
+    {t:'Bandeirantes', h:'#bandeirantes', v:'varejo', loja:'Bandeirantes'},
+    {t:'Casa Vörr', h:'#casa-vorr', v:'varejo', loja:'Casa Vörr'},
+    {t:'Atacado', h:'#atacado', v:'atacado'},
+    {t:'Aylo', h:'#aylo', v:'aylo'},
+    {t:'Comparar anos', h:'#comparar', v:'comparar'},
+  ];
   const ayloBtn = document.querySelector('.navbtn[data-view="aylo"]');
-  if(ayloBtn && ayloBtn.style.display === 'none'){
-    const a = wrap.querySelector('[data-destino="aylo"]'); if(a) a.style.display = 'none';
+  const semAylo = ayloBtn && ayloBtn.style.display === 'none';
+  const html = ITENS.filter(i=> !(semAylo && i.v==='aylo')).map(i=>
+    `<a class="atalho-btn" href="${i.h}" data-destino="${i.v}"${i.loja?` data-loja="${i.loja}"`:''}>${i.t}</a>`).join('');
+  document.querySelectorAll('.content .view').forEach(v=>{
+    const head = v.querySelector('.view-head'); if(!head) return;
+    const bar = document.createElement('div'); bar.className='atalhos-canais'; bar.innerHTML = html;
+    head.insertAdjacentElement('afterend', bar);
+  });
+  const barras = ()=> document.querySelectorAll('.atalhos-canais .atalho-btn');
+
+  function marcarAtivo(){
+    const ativa = document.querySelector('.navbtn.active');
+    const view = ativa ? ativa.dataset.view : '';
+    const selLoja = document.getElementById('varejoFiltroLoja');
+    const loja = selLoja ? selLoja.value : '';
+    barras().forEach(a=>{
+      let on = false;
+      if(a.dataset.loja) on = (view==='varejo' && loja===a.dataset.loja);
+      else on = (a.dataset.destino===view);
+      a.classList.toggle('ativo', on);
+    });
   }
   function irPara(a){
     const nav = document.querySelector('.navbtn[data-view="'+a.dataset.destino+'"]');
@@ -176514,27 +176587,143 @@ document.getElementById('footerNote').textContent = `VÖRR — INTELIGÊNCIA DE 
       requestAnimationFrame(()=>{
         const sel = document.getElementById('varejoFiltroLoja');
         if(sel && [...sel.options].some(o=>o.value===loja)){
-          sel.value = loja;
-          sel.dispatchEvent(new Event('change'));
+          sel.value = loja; sel.dispatchEvent(new Event('change'));
         }
+        marcarAtivo();
       });
+    } else {
+      const sel = document.getElementById('varejoFiltroLoja');
+      if(a.dataset.destino==='varejo' && sel){ sel.value='todas'; sel.dispatchEvent(new Event('change')); }
     }
+    marcarAtivo();
   }
-  wrap.addEventListener('click', e=>{
+  document.querySelector('.content').addEventListener('click', e=>{
     const a = e.target.closest('.atalho-btn'); if(!a) return;
     e.preventDefault();
     history.replaceState(null, '', a.getAttribute('href'));
     irPara(a);
   });
-  // abrir direto por link (…/#belvedere) depois de autenticado
+  document.querySelectorAll('.navbtn').forEach(b=> b.addEventListener('click', ()=> setTimeout(marcarAtivo,0)));
+  const selL = document.getElementById('varejoFiltroLoja');
+  if(selL) selL.addEventListener('change', marcarAtivo);
+  marcarAtivo();
+
   function porHash(){
-    const h = location.hash;
-    if(!h) return;
-    const a = wrap.querySelector('.atalho-btn[href="'+h+'"]');
+    const h = location.hash; if(!h) return;
+    const a = document.querySelector('.atalhos-canais .atalho-btn[href="'+h+'"]');
     if(a) irPara(a);
   }
   if(alreadyAuthed) setTimeout(porHash, 0);
   window.irParaAtalhoDoHash = porHash;
+
+  /* ----- Comparar anos: período escolhido x MESMO período do ano passado, dia a dia ----- */
+  const CANAIS = [
+    {nome:'E-commerce', serie: ()=> eco.diario},
+    {nome:'Belvedere', serie: ()=> (var_.diario_por_loja||{})['Belvedere']},
+    {nome:'Pátio', serie: ()=> (var_.diario_por_loja||{})['Pátio']},
+    {nome:'Bandeirantes', serie: ()=> (var_.diario_por_loja||{})['Bandeirantes']},
+    {nome:'Casa Vörr', serie: ()=> (var_.diario_por_loja||{})['Casa Vörr']},
+    {nome:'Atacado', serie: ()=> (D.canais.atacado||{}).diario, mensal:true, hist: ()=> (D.canais.atacado||{}).historico_mensal},
+    {nome:'Aylo', serie: ()=> (D.canais.aylo||{}).diario, mensal:true, hist: ()=> (D.canais.aylo||{}).historico_mensal},
+  ];
+  const cmpDe = document.getElementById('cmpDe'), cmpAte = document.getElementById('cmpAte');
+  const cmpPresets = document.getElementById('cmpPresets');
+  let cmpChart = null;
+  const iso = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  function anoAntes(isoStr){
+    const [y,m,d] = isoStr.split('-').map(Number);
+    let r = new Date(y-1, m-1, d);
+    if(r.getMonth() !== m-1) r = new Date(y-1, m-1, 28);   // 29/02 -> 28/02
+    return iso(r);
+  }
+  function soma(serie, de, ate){
+    let t = 0; for(const k in serie){ if(k>=de && k<=ate) t += Number(serie[k])||0; } return t;
+  }
+  function presetRange(p){
+    const h = new Date(); const y=h.getFullYear(), m=h.getMonth();
+    if(p==='mes-atual') return [iso(new Date(y,m,1)), iso(h)];
+    if(p==='mes-passado') return [iso(new Date(y,m-1,1)), iso(new Date(y,m,0))];
+    if(p==='30-dias'){ const d=new Date(h); d.setDate(d.getDate()-29); return [iso(d), iso(h)]; }
+    return [iso(new Date(y,0,1)), iso(h)];
+  }
+  function fmtBR(i){ const [y,m,d]=i.split('-'); return d+'/'+m+'/'+y; }
+  function comparar(){
+    const de = cmpDe.value, ate = cmpAte.value;
+    if(!de || !ate || de>ate){ document.getElementById('cmpInfo').textContent='Escolha uma data inicial anterior ou igual à final.'; return; }
+    const deA = anoAntes(de), ateA = anoAntes(ate);
+    document.getElementById('cmpInfo').textContent =
+      `${fmtBR(de)} a ${fmtBR(ate)}  x  ${fmtBR(deA)} a ${fmtBR(ateA)} (mesmo período do ano passado)`;
+    const linhas = []; let totAtual=0, totAnt=0; const fora=[];
+    CANAIS.forEach(c=>{
+      const sr = c.serie();
+      if(!sr || !Object.keys(sr).length){ linhas.push({nome:c.nome, sem:'sem dados'}); fora.push(c.nome); return; }
+      if(c.mensal){
+        /* Atacado/Aylo: o ano passado só existe por MÊS (a série diária de 2025 é incompleta),
+           então compara só meses inteiros dentro do período escolhido. */
+        const [y1,m1,d1] = de.split('-').map(Number), [y2,m2,d2] = ate.split('-').map(Number);
+        let ini = new Date(y1, m1-1, d1===1 ? 1 : 1), fimM = new Date(y2, m2-1, 1);
+        if(d1!==1) ini = new Date(y1, m1, 1);                                  // começa no 1º mês inteiro
+        const ultimoDia = new Date(y2, m2, 0).getDate();
+        if(d2!==ultimoDia) fimM = new Date(y2, m2-2, 1);                       // termina no último mês inteiro
+        if(ini > fimM){ linhas.push({nome:c.nome, sem:'escolha ao menos um mês inteiro'}); fora.push(c.nome); return; }
+        const dT = iso(ini), aT = iso(new Date(fimM.getFullYear(), fimM.getMonth()+1, 0));
+        const hist = c.hist() || {}, histAta = (D.canais.atacado||{}).historico_mensal || {};
+        let ant = 0, faltou = false;
+        for(let cur = new Date(ini); cur <= fimM; cur = new Date(cur.getFullYear(), cur.getMonth()+1, 1)){
+          const k = (cur.getFullYear()-1)+'-'+String(cur.getMonth()+1).padStart(2,'0');
+          if(k in hist) ant += hist[k]; else if(c.nome==='Aylo' && (k in histAta)) ant += 0; else faltou = true;
+        }
+        if(faltou){ linhas.push({nome:c.nome, atual: soma(sr, dT, aT), sem:'histórico mensal incompleto no ano passado'}); fora.push(c.nome); return; }
+        const atual = soma(sr, dT, aT);
+        const exato = (dT===de && aT===ate);
+        const nomeL = exato ? c.nome : `${c.nome} (meses inteiros ${fmtBR(dT).slice(3)} a ${fmtBR(aT).slice(3)})`;
+        linhas.push({nome:nomeL, atual, ant});
+        if(exato){ totAtual += atual; totAnt += ant; } else { fora.push(c.nome+' (só meses inteiros)'); }
+        return;
+      }
+      const primeiro = Object.keys(sr).sort()[0];
+      const atual = soma(sr, de, ate);
+      if(primeiro > deA){ linhas.push({nome:c.nome, atual, sem:'sem histórico em '+deA.slice(0,4)}); fora.push(c.nome); return; }
+      const ant = soma(sr, deA, ateA);
+      linhas.push({nome:c.nome, atual, ant}); totAtual += atual; totAnt += ant;
+    });
+    const varTxt = (a,b)=>{
+      const dif = a-b;
+      const cls = dif>0?'up':(dif<0?'down':'');
+      const p = b>0 ? (dif/b*100) : null;
+      return `<td class="${cls}">${dif>=0?'+':'−'}${brl(Math.abs(dif))}</td><td class="${cls}">${p===null?'—':(dif>=0?'+':'−')+pct(Math.abs(p),1)}</td>`;
+    };
+    const rows = linhas.map(l=> l.sem
+      ? `<tr><td>${l.nome}</td><td>${l.atual!=null?brl(l.atual):'—'}</td><td colspan="3" class="sem">${l.sem}</td></tr>`
+      : `<tr><td>${l.nome}</td><td>${brl(l.atual)}</td><td>${brl(l.ant)}</td>${varTxt(l.atual,l.ant)}</tr>`).join('');
+    document.getElementById('cmpTabela').innerHTML = `<table class="cmp-tabela">
+      <thead><tr><th>Canal</th><th>${de.slice(0,4)===ate.slice(0,4)?de.slice(0,4):'Período'}</th><th>${deA.slice(0,4)===ateA.slice(0,4)?deA.slice(0,4):'Ano passado'}</th><th>Variação R$</th><th>Variação %</th></tr></thead>
+      <tbody>${rows}<tr class="cmp-total"><td>Total (canais com dado nos 2 anos)</td><td>${brl(totAtual)}</td><td>${brl(totAnt)}</td>${varTxt(totAtual,totAnt)}</tr></tbody></table>`;
+    document.getElementById('cmpNota').innerHTML = (fora.length
+      ? `Ficam de fora do total: ${fora.join(', ')}. Motivo: sem venda diária no ano passado, ou (Atacado e Aylo) o ano passado só existe por mês, então só meses inteiros são comparáveis. `
+      : '') + 'Valores diários do dashboard: Varejo pelo iGlu desde 05/10/2026 e Omie antes; E-commerce pelo Shopify; Atacado e Aylo pelo Omie. Aylo é por pedido faturado, então oscila bastante.';
+    const ok = linhas.filter(l=>!l.sem);
+    if(cmpChart) cmpChart.destroy();
+    cmpChart = new Chart(document.getElementById('cmpChart'), {
+      type:'bar',
+      data:{ labels: ok.map(l=>l.nome), datasets:[
+        {label:'Ano passado', data: ok.map(l=>l.ant), backgroundColor:'#C9C3B6'},
+        {label:'Este período', data: ok.map(l=>l.atual), backgroundColor:'#B48C62'} ]},
+      options:{ responsive:true, maintainAspectRatio:false,
+        plugins:{ tooltip:{ callbacks:{ label: c=> c.dataset.label+': '+brl(c.parsed.y) } } },
+        scales:{ y:{ ticks:{ callback: v=> brlCompacto(v) } } } }
+    });
+  }
+  function aplicarPreset(p){
+    cmpPresets.querySelectorAll('.preset-btn').forEach(b=> b.classList.toggle('active', b.dataset.preset===p));
+    const [a,b] = presetRange(p); cmpDe.value=a; cmpAte.value=b; comparar();
+  }
+  cmpPresets.querySelectorAll('.preset-btn').forEach(b=> b.addEventListener('click', ()=> aplicarPreset(b.dataset.preset)));
+  document.getElementById('cmpAplicar').addEventListener('click', ()=>{
+    cmpPresets.querySelectorAll('.preset-btn').forEach(b=> b.classList.remove('active')); comparar();
+  });
+  { const [a,b] = presetRange('ano-atual'); cmpDe.value=a; cmpAte.value=b; }
+  viewInitFns.comparar = function(){ comparar(); };
 })();
 
 /* dispara a animação da view ativa assim que autenticar (ou já autenticado ao recarregar) */
